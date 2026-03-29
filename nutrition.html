@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoBody – Nutrition Plans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/nutrition.css">
+  </head>
+ 
+	<!--top bar-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="home.html">Home</a>
+		<a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="membership.html">Memberships</a>
+        <a class="nav-link active" href="coach.html">Personal&nbsp;Coaching</a>
+		<a class="nav-link" href="nutrition.html">Nutrition</a>
+		<a class="nav-link" href="workout.html">Workout</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+		<a class="nav-link" href="form.html">Register</a>
+      </nav>
+    </header>
+	<!--hero-->
+    <section class="hero" role="banner">
+      <h1 class="hero-title">Eat Smart, Feel Strong</h1>
+      <p class="hero-sub">Personalized meal plans to fuel your fitness journey.</p>
+      <div class="hero-line"></div>
+    </section>
+
+   <!-- Nutrition Categories -->
+  <section class="nutrition-categories">
+    <h2>Choose Your Nutrition Plan</h2>
+    <p>Whether you want to build muscle, lose fat, or maintain a balanced lifestyle, we’ve got you covered.</p>
+
+    <div class="nutrition-grid">
+      <div class="nutrition-card">
+        <img src="../images/nutrition1.jpg" alt="Muscle Gain Plan">
+        <h3>Muscle Gain Plan</h3>
+        <p>High-protein meal plans to support strength and recovery.</p>
+        <iframe width="100%" height="180" src="../videos/muscle gain plan.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="nutrition-card">
+        <img src="../images/nutrition3.jpg" alt="Fat Loss Plan">
+        <h3>Fat Loss Plan</h3>
+        <p>Balanced, calorie-conscious meals to help you cut fat efficiently.</p>
+        <iframe width="100%" height="180" src="../videos/fat loss plan.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="nutrition-card">
+        <img src="../images/nutrition2.jpg" alt="Balanced Diet Plan">
+        <h3>Balanced Diet Plan</h3>
+        <p>Keep your energy up and body healthy with balanced nutrition.</p>
+        <iframe width="100%" height="180" src="../videos/balance diet plan.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="nutrition-card">
+        <img src="../images/nutrition4.jpg" alt="Vegan Plan">
+        <h3>Vegan Plan</h3>
+        <p>Plant-powered meals packed with nutrients for sustainable health.</p>
+        <iframe width="100%" height="180" src="../videos/vegan plan.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+    <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+	<script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

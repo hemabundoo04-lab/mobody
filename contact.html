@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoBody — Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/contact.css">
+  </head>
+  <body style="
+      background:
+        linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.92)),
+        url('../images/gym.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    ">
+    <!--top bar-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="home.html">Home</a>
+		<a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="membership.html">Memberships</a>
+        <a class="nav-link" href="coach.html">Personal&nbsp;Coaching</a><!--ensures the words Personal and Coaching stays together-->
+		<a class="nav-link" href="nutrition.html">Nutrition</a>
+		<a class="nav-link" href="workout.html">Workout</a>
+        <a class="nav-link active" href="contact.html">Contact</a>
+		<a class="nav-link" href="form.html">Register</a>
+      </nav>
+    </header>
+	<!--hero-->
+    <section class="hero" role="banner">
+      <h1 class="hero-title">Contact Us</h1>
+      <p class="hero-sub">Straightforward support. Real answers.</p>
+      <div class="hero-line"></div>
+    </section>
+
+    <!--contact grid-->
+    <section class="contact-wrap" aria-label="Contact Details and Form">
+      <!--details+map-->
+      <div class="left">
+        <div class="panel">
+          <h2 class="h2">Get In Touch</h2>
+          <div class="row">
+            <span class="label">Phone</span>
+            <a class="value" href="tel:+2305xxxxxxx">+230 5X XX XX XX</a>
+          </div>
+          <div class="row">
+            <span class="label">Email</span>
+            <a class="value" href="mailto:mobody@gmail.com">mobody@gmail.com</a>
+          </div>
+          <div class="row">
+            <span class="label">Address</span>
+            <span class="value">MoBody Gym, Moka, Quartier Militaire, Providence, Mauritius</span>
+          </div>
+          <div class="row">
+            <span class="label">Hours</span>
+            <span class="value">Mon–Fri: 5:30–21:00 • Sat: 7:00–18:00 • Sun: 8:00–12:00</span>
+          </div>
+        </div>
+		<!--map-->
+        <div class="map" aria-label="Map placeholder">
+          <div class="map-header">
+            <span class="bar"></span>
+            <span>Find Us</span>
+          </div>
+          <div class="map-body"><img src="../images/map.jpg" style="width:100%; height:80%;"></div>
+        </div>
+      </div>
+      <!--contact form-->
+      <form id="contactForm" class="form" action="#" method="post" novalidate>
+        <div class="control">
+          <label for="name" class="label">Full Name <span class="req">*</span></label>
+          <input id="name" name="name" type="text" class="input" placeholder="e.g., Rononoa Zoro" required>
+		  <small class="hint">Use your legal name.</small>
+        </div>
+
+        <div class="control">
+          <label for="email" class="label">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" class="input" placeholder="name@gmail.com" required>
+		  <small class="hint">We’ll contact you there.</small>
+        </div>
+        <div class="control">
+          <label for="phone" class="label">Phone <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" class="input" placeholder="+230 5X XX XX XX" pattern="[0-9+\\-\\s]{6,20}" required>
+		  <small class="hint">Digits, spaces, + or - only.</small>
+        </div>
+
+        <div class="control">
+          <label for="subject" class="label">Subject <span class="req">*</span></label>
+          <input id="subject" name="subject" type="text" class="input" placeholder="Membership, coaching, visit..." required>
+		  <small class="hint">The subject.</small>
+        </div>
+
+        <div class="control span-2">
+          <label for="message" class="label">Message <span class="req">*</span></label>
+          <textarea id="message" name="message" class="textarea" rows="6" placeholder="Tell us how we can help..." required></textarea>
+		  <small class="hint">The message.</small>
+        </div>
+
+        <div class="actions span-2">
+          <button type="submit" class="btn btn-primary">Send</button>
+          <button type="reset" onclick="window.location.href='contact.html'" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!--Call-->
+    <section class="stripe">
+      <p class="stripe-text">Prefer WhatsApp? Ping us at <a class="link-accent" href="tel:+2305xxxxxxx">+230 5X XX XX XX</a></p>
+    </section>
+	<p id="formMsg" class="msg" role="status" aria-live="polite" hidden></p>
+    <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+	<!-- Message area for user feedback -->
+	<script>
+	  //Add form validation on submit
+	  document.getElementById("contactForm").addEventListener("submit", function (e) {
+		e.preventDefault(); // prevent actual form submission
+		const form = e.currentTarget;
+		const msg = document.getElementById("formMsg");
+
+		// Reset feedback
+		msg.hidden = true;
+		msg.textContent = "";
+
+		// Check validity using built-in HTML5 validation
+		if (!form.checkValidity()) {
+		  msg.hidden = false;
+		  msg.textContent = "Please fill in all required fields correctly before sending.";
+		  form.reportValidity(); // highlights invalid fields
+		  return;
+		}
+
+		// If valid
+		msg.hidden = false;
+		msg.textContent = "Thank you! Your message has been sent successfully.";
+		form.reset(); // clear all fields
+	  });
+	  //year extraction
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

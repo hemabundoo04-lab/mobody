@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoBody — Memberships</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/membership.css">
+  </head>
+  <body style="
+      background:
+        linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.92)),
+        url('../images/gym.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    ">
+	<!--top bar-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="home.html">Home</a>
+		<a class="nav-link" href="about.html">About</a>
+        <a class="nav-link active" href="membership.html">Memberships</a>
+        <a class="nav-link" href="coach.html">Personal&nbsp;Coaching</a>
+		<a class="nav-link" href="nutrition.html">Nutrition</a>
+		<a class="nav-link" href="workout.html">Workout</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+		<a class="nav-link" href="form.html">Register</a>
+      </nav>
+    </header>
+	<!--hero-->
+    <section class="hero" role="banner">
+      <h1 class="hero-title">Memberships</h1>
+      <p class="hero-sub">Choose your path. Commit with intent.</p>
+      <div class="hero-line"></div>
+    </section>
+    <!--pricing plans-->
+    <section class="plans" aria-label="Membership Plans">
+      <!--Basic-->
+      <article class="plan">
+        <header class="plan-head">
+          <h2 class="plan-name">Basic</h2>
+          <div class="plan-price">
+            <span class="currency">Rs</span><span class="amount">899</span><span class="term">/mo</span>
+          </div>
+        </header>
+        <ul class="plan-list">
+          <li>Gym access — weekdays</li>
+          <li>Locker access</li>
+          <li>Starter orientation</li>
+          <li>Progress tracker (app)</li>
+        </ul>
+        <a class="btn btn-outline" href="form.html">Choose Basic</a>
+      </article>
+      <!--Standard-->
+      <article class="plan highlight" aria-label="Recommended plan">
+        <header class="plan-head">
+          <h2 class="plan-name">Standard</h2>
+          <div class="plan-price">
+            <span class="currency">Rs</span><span class="amount">1,299</span><span class="term">/mo</span>
+          </div>
+          <div class="tag">Recommended</div>
+        </header>
+        <ul class="plan-list">
+          <li>Gym access — 7 days</li>
+          <li>All classes (HIIT, Mobility)</li>
+          <li>Form checks, monthly</li>
+          <li>Nutrition primer</li>
+        </ul>
+        <a class="btn btn-primary" href="contact.html">Choose Standard</a>
+      </article>
+      <!--Elite-->
+      <article class="plan">
+        <header class="plan-head">
+          <h2 class="plan-name">Elite</h2>
+          <div class="plan-price">
+            <span class="currency">Rs</span><span class="amount">2,199</span><span class="term">/mo</span>
+          </div>
+        </header>
+        <ul class="plan-list">
+          <li>24/7 access + priority</li>
+          <li>Unlimited classes</li>
+          <li>1:1 check-ins bi-weekly</li>
+          <li>Personal plan + macros</li>
+        </ul>
+        <a class="btn btn-outline" href="form.html">Choose Elite</a>
+      </article>
+    </section>
+    <!--Comparison strip-->
+    <section class="compare" aria-label="What’s included">
+      <div class="compare-row">
+        <span class="label">Classes</span>
+        <span class="val">Basic: —</span>
+        <span class="val accent">Standard: ✓</span>
+        <span class="val">Elite: ✓</span>
+      </div>
+      <div class="compare-row">
+        <span class="label">24/7 Access</span>
+        <span class="val">Basic: —</span>
+        <span class="val">Standard: —</span>
+        <span class="val accent">Elite: ✓</span>
+      </div>
+      <div class="compare-row">
+        <span class="label">Coaching</span>
+        <span class="val">Basic: Orientation</span>
+        <span class="val accent">Standard: Monthly</span>
+        <span class="val">Elite: Bi-weekly</span>
+      </div>
+    </section>
+    <section class="stripe">
+      <p class="stripe-text">Have questions? <a class="link-accent" href="contact.html">Talk to our team</a></p>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+	<!--year extraction-->
+	<script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

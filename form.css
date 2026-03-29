@@ -1,0 +1,208 @@
+:root{
+  --bg: #0A0A0A;
+  --fg: #FFFFFF;
+  --muted: #B8B8B8;
+  --accent: #22C55E;
+}
+/*base*/
+*{ box-sizing: border-box; }
+html, body{
+  height: 100%;
+  margin: 0;
+  color: var(--fg);
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+/*topbar*/
+.topbar{
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(4px);
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+}
+.logo{
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 22px;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 4px;
+}
+.nav{
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.nav-link{
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s ease, color .2s ease;
+}
+.nav-link:hover{ color: var(--accent); border-color: var(--accent); }
+/*hero*/
+.hero{
+  min-height: 34vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 84px 20px 36px;
+}
+.hero-title{
+  margin: 0 0 6px 0;
+  font-size: clamp(32px, 6.5vw, 68px);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.hero-sub{
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2.4vw, 18px);
+}
+.hero-line{
+  width: 140px;
+  height: 3px;
+  background: var(--accent);
+  margin: 24px auto 0;
+  animation: grow 900ms ease-out both;
+}
+/*form*/
+.form-wrap{
+  padding: 24px 20px 72px;
+}
+.form{
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: rgba(10,10,10,0.78);
+  border: 2px solid rgba(255,255,255,0.14);
+  padding: 24px;
+}
+/*control*/
+.control{
+  display: grid;
+  gap: 8px;
+}
+.control.inline{
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.span-2{ grid-column: 1 / -1; }
+
+.label{
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 12px;
+}
+.req{ color: var(--accent); }
+
+.input, .select, .textarea{
+  width: 100%;
+  background: transparent;
+  color: var(--fg);
+  border: 2px solid rgba(255,255,255,0.22);
+  padding: 12px 10px;
+  font-size: 16px;
+  outline: none;
+}
+
+.textarea{ resize: vertical; }
+
+.input::placeholder,
+.textarea::placeholder{
+  color: rgba(255,255,255,0.45);
+}
+
+.input:focus, .select:focus, .textarea:focus{
+  border-color: var(--accent);
+}
+
+.hint{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.check{
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.check-label{
+  font-size: 14px;
+  color: var(--muted);
+}
+.link-accent{
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 1px;
+}
+.link-accent:hover{ color: #38e07a; border-color: #38e07a; }
+/*buttons*/
+.actions{
+  display: flex;
+  gap: 14px;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+.btn{
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 12px 22px;
+  border: 2px solid var(--fg);
+  color: var(--fg);
+  text-transform: uppercase;
+  transition: transform .18s ease, color .2s ease, border-color .2s ease, background .2s ease;
+  text-align: center;
+}
+.btn-primary{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0A0A0A;
+}
+.btn-primary:hover{
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.btn-outline{
+  color: #0A0A0A;
+}
+.btn-outline:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+/*footer*/
+.footer{
+  padding: 32px 20px 48px;
+  text-align: center;
+  color: var(--muted);
+}
+/*animations*/
+@keyframes grow{
+  from{ width: 0; opacity: 0; }
+  to{ width: 140px; opacity: 1; }
+}
+/*phones*/
+@media (max-width: 720px){
+  .form{ grid-template-columns: 1fr; }
+  .actions{ justify-content: center; }
+  .btn{ width: 100%; }
+}

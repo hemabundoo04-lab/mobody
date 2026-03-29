@@ -1,0 +1,135 @@
+/*Defines color variables to make it easier when to reuse them*/
+:root {
+  --bg: #0A0A0A;/*dark*/
+  --fg: #FFFFFF;/*white*/
+  --accent: #22C55E;/*green*/
+  --muted: #A1A1A1;/*gray*/
+}
+/*Selects all elements on the page*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/*the styles apply to both the <html> and <body> elements*/
+html, body {
+  height: 100%;
+  font-family: "Poppins", system-ui, sans-serif;/*first tries to use Poppins, if not available, the default OS font is used , and finally the last font*/
+  color: var(--fg);
+  overflow: hidden;/*Anything that goes beyond the visible area will be cut off, not scrollable*/
+}
+
+/*Overlay for better text contrast*/
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);/*creates a dark, see-through layer*/
+  z-index: -1;/*Sends the overlay behind other elements*/
+}
+
+/*Center content*/
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/*Brand title*/
+.brand {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;/*makes text very bold*/
+  color: var(--fg);
+  letter-spacing: 3px;
+  position: relative;
+  animation: fadeIn 1s ease-out forwards;
+}
+/*top green line*/
+.brand::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: var(--accent);
+  margin: 14px auto 0;
+  animation: growLine 1s 0.5s ease-out forwards;
+}
+
+/*Subtitle*/
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: var(--muted);
+  margin-top: 10px;
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+/*bottom green line*/
+.line {
+  width: 120px;
+  height: 2px;
+  background: var(--accent);
+  margin: 28px auto;
+  animation: growLine 1.2s ease-out forwards;
+}
+
+/*Buttons*/
+.actions {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 20px;
+}
+/*targets any <a> element with the class "btn"*/
+a.btn {
+  text-decoration: none;
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  padding: 14px 34px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  text-transform: uppercase;
+}
+
+/*Solid green button*/
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0A0A0A;
+}
+/*background visual effect*/
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+/*White outline button*/
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+/*Animations*/
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes growLine {
+  from { width: 0; opacity: 0; }
+  to { opacity: 1; width: 120px; }
+}
+
+/*Responsive-adjust the styles for phones*/
+@media (max-width: 480px) {
+  a.btn {
+    width: 100%;
+    text-align: center;
+  }
+}

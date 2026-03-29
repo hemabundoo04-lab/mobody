@@ -1,0 +1,172 @@
+:root{
+  --bg: #0A0A0A;
+  --fg: #FFFFFF;
+  --muted: #B8B8B8;
+  --accent: #32cd32;
+}
+
+.accent {
+	color: var(--accent);
+}
+/*base*/
+*{ box-sizing: border-box; }
+html, body{
+  height: 100%;
+  margin: 0;
+  color: var(--fg);
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+/*topbar*/
+.topbar{
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(4px);
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+}
+.logo{
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 22px;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 4px;
+}
+.nav{ display: flex; gap: 20px; flex-wrap: wrap; }
+.nav-link{
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s ease, color .2s ease;
+}
+.nav-link:hover{ color: var(--accent); border-color: var(--accent); }
+.nav-link.active{ border-color: var(--fg); }
+/*hero*/
+.hero{
+  min-height: 40vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 84px 20px 36px;
+}
+.hero-title{
+  margin: 0 0 6px 0;
+  font-size: clamp(32px, 6.5vw, 68px);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.hero-sub{
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2.4vw, 18px);
+}
+.hero-line{
+  width: 140px;
+  height: 3px;
+  background: var(--accent);
+  margin: 24px auto 0;
+  animation: grow 900ms ease-out both;
+}
+/*nutrition*/
+body{
+	background:
+        linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.92)),
+        url('../images/bgfood1.webp') center/cover no-repeat;
+      background-attachment: fixed;
+}
+
+.nutrition-categories{
+	text-align: center;
+	max-width: 900px;
+	margin: 80px auto 40px auto;
+	padding: 0 20px;
+}
+
+.nutrition-card{
+	width: 100%;
+	text-align: center;
+	background: rgba(0,0,0,0.7);
+	padding: 25px;
+	border-radius: 15px;
+	transition: 0.3s ease;
+	border: 5px solid lime;
+}
+
+.nutrition-card img{
+	width: 100%;
+	height: 250px;
+	object-fit: cover;
+
+.nutrition-card-hover{
+	transform: translateY(-10px);
+}
+
+.nutrition-card h3 {
+	margin-top: 15px;
+	font-size: 22px;
+}
+
+.nutrition-card p {
+	margin: 10px 0 15px;
+	font-size: 14px;
+	color: #ccc;
+}
+
+
+.nutrition-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr:
+	gap: 40px;
+	max-width: 1200PX;
+	margin: 50px auto;
+}
+
+
+/*button*/
+.btn{
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 12px 22px;
+  border: 2px solid var(--fg);
+  color: var(--fg);
+  text-transform: uppercase;
+  transition: transform .18s ease, color .2s ease, border-color .2s ease, background .2s ease;
+  text-align: center;
+}
+.btn-primary{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0A0A0A;
+}
+.btn-primary:hover{
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.btn-outline:hover{
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+/*footer*/
+.footer{
+  padding: 32px 20px 48px;
+  text-align: center;
+  color: var(--muted);
+}
+/*animation*/
+@keyframes grow{
+  from{ width: 0; opacity: 0; }
+  to{ width: 140px; opacity: 1; }
+}

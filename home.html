@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoBody — Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/home.css">
+  </head>
+  <body style="
+      background:
+        linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.9)),
+        url('../images/gym.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    ">
+    <!--top bar-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link active" href="home.html">Home</a>
+		<a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="membership.html">Memberships</a>
+        <a class="nav-link" href="coach.html">Personal&nbsp;Coaching</a>
+		<a class="nav-link" href="nutrition.html">Nutrition</a>
+		<a class="nav-link" href="workout.html">Workout</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+		<a class="nav-link" href="form.html">Register</a>
+      </nav>
+    </header>
+
+    <!--hero-->
+    <section class="hero" role="banner">
+      <h1 class="hero-title">Build Power. Move With Purpose.</h1>
+      <p class="hero-sub">Minimal by design. Relentless by nature.</p>
+      <div class="hero-line"></div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="membership.html">Join Now</a>
+        <a class="btn btn-outline" href="coach.html">Explore Coaching</a>
+      </div>
+    </section>
+
+    <!--value props(ticks)-->
+    <section class="features">
+      <div class="feature">
+        <span class="tick" aria-hidden="true">—</span>
+        <h3>Elite Programs</h3>
+        <p>Strength, conditioning, and mobility—programmed for results.</p>
+      </div>
+      <div class="feature">
+        <span class="tick" aria-hidden="true">—</span>
+        <h3>Coaching That Cares</h3>
+        <p>Track progress, fix form, and break plateaus with intent.</p>
+      </div>
+      <div class="feature">
+        <span class="tick" aria-hidden="true">—</span>
+        <h3>Train Anywhere</h3>
+        <p>In-club or remote plans. One standard: excellence.</p>
+      </div>
+    </section>
+
+    <!--Thin CTA strip-->
+    <section class="stripe">
+      <p class="stripe-text">Ready to start? <a href="membership.html" class="link-accent">Become a member</a></p>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+	<script>
+      	<!--this will extract the current year and replace it in id="y" in footer-->
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoBody — Join</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/form.css">
+  </head>
+
+  <body style="
+      background:
+        linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.92)),
+        url('../images/gym.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    ">
+	<!--topbar-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="home.html">Home</a>
+		<a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="membership.html">Memberships</a>
+        <a class="nav-link" href="coach.html">Personal&nbsp;Coaching</a><!--ensures the words Personal and Coaching stays together-->
+		<a class="nav-link" href="nutrition.html">Nutrition</a>
+		<a class="nav-link" href="workout.html">Workout</a>
+        <a class="nav-link active" href="contact.html">Contact</a>
+		<a class="nav-link" href="form.html">Register</a>
+      </nav>
+    </header>
+	<!--hero-->
+    <section class="hero">
+      <h1 class="hero-title">Join MoBody</h1>
+      <p class="hero-sub">Minimal by design. Relentless by nature.</p>
+      <div class="hero-line"></div>
+    </section>
+
+    <!--Form-->
+    <section class="form-wrap" aria-label="Membership Sign Up">
+      <form id="joinForm" class="form" action="#" method="post" novalidate>
+        <!--Left column-->
+        <div class="control">
+          <label for="fullName" class="label">Full Name <span class="req">*</span></label>
+          <input id="fullName" name="fullName" type="text" class="input" placeholder="e.g., Rononoa Zoro" required>
+          <small class="hint">Use your legal name.</small>
+        </div>
+
+        <div class="control">
+          <label for="email" class="label">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" class="input" placeholder="name@gmail.com" required>
+          <small class="hint">We’ll send your receipt here.</small>
+        </div>
+
+        <div class="control">
+          <label for="phone" class="label">Phone <span class="req">*</span></label>
+          <input id="phone" name="phone" type="tel" class="input" placeholder="+230 5X XX XX XX" pattern="[0-9+\\-\\s]{6,20}" required>
+          <small class="hint">Digits, spaces, + or - only.</small>
+        </div>
+
+        <div class="control">
+          <label for="plan" class="label">Plan <span class="req">*</span></label>
+          <select id="plan" name="plan" class="select" required>
+            <option value="" selected disabled>Choose a plan</option>
+            <option value="basic">Basic — Rs 899/mo</option>
+            <option value="standard">Standard — Rs 1,299/mo</option>
+            <option value="elite">Elite — Rs 2,199/mo</option>
+          </select>
+        </div>
+
+        <!--Right column-->
+        <div class="control">
+          <label for="startDate" class="label">Start Date <span class="req">*</span></label>
+          <input id="startDate" name="startDate" type="date" class="input" required>
+          <small class="hint">Pick any date from today.</small>
+        </div>
+
+        <div class="control">
+          <label for="timePref" class="label">Preferred Time</label>
+          <select id="timePref" name="timePref" class="select">
+            <option value="" selected>Any</option>
+            <option>Morning (5–9)</option>
+            <option>Midday (11–14)</option>
+            <option>Evening (17–21)</option>
+          </select>
+        </div>
+
+        <div class="control span-2">
+          <label for="goals" class="label">Your Goals</label>
+          <textarea id="goals" name="goals" class="textarea" rows="5" placeholder="e.g., Build strength, improve cardio, fix squat form..."></textarea>
+        </div>
+
+        <div class="control span-2 inline">
+          <input id="terms" name="terms" type="checkbox" class="check" required>
+          <label for="terms" class="check-label">
+            I agree to the <a href="#" class="link-accent">terms</a> and <a href="#" class="link-accent">privacy policy</a>.
+          </label>
+        </div>
+
+        <div class="actions span-2">
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="reset" onclick="window.location.href='form.html'" class="btn btn-outline">Reset</button>
+        </div>
+
+      </form>
+    </section>
+	<p id="formMsg" class="msg" role="status" aria-live="polite" hidden></p>
+    <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+    <script>
+      //Set year
+      document.getElementById('y').textContent = new Date().getFullYear();
+
+      //Set min date = today (local)
+	  //IIFE automatically sets minimum allowed date for a date input field to today's date
+      (function () {
+        const d = new Date();
+        const tzOffset = d.getTimezoneOffset();
+        const localISO = new Date(d.getTime() - tzOffset * 60000).toISOString().split("T")[0];
+        document.getElementById("startDate").setAttribute("min", localISO);
+      })();
+
+      //Preselect plan from ?plan=standard / basic / elite
+	  //IIFE(Immediately Invoked Function Expression)
+      (function () {
+        const params = new URLSearchParams(location.search);
+        const plan = params.get("plan");
+        if (plan) {
+          const sel = document.getElementById("plan");
+          const opt = Array.from(sel.options).find(o => o.value === plan.toLowerCase());//checks if URL matches the option value
+          if (opt) sel.value = opt.value;//automatically selects a plan in dropdown menu based on page's URL
+        }
+      })();
+		
+		//Add form validation on submit
+	  document.getElementById("joinForm").addEventListener("submit", function (e) {
+		e.preventDefault(); // prevent actual form submission
+		const form = e.currentTarget;
+		const msg = document.getElementById("formMsg");
+
+		// Reset feedback
+		msg.hidden = true;
+		msg.textContent = "";
+
+		// Check validity using built-in HTML5 validation
+		if (!form.checkValidity()) {
+		  msg.hidden = false;
+		  msg.textContent = "Please fill in all required fields correctly before sending.";
+		  form.reportValidity(); // highlights invalid fields
+		  return;
+		}
+
+		// If valid
+		msg.hidden = false;
+		msg.textContent = "Thank you! Your message has been sent successfully.";
+		form.reset(); // clear all fields
+	  });
+    </script>
+  </body>
+</html>

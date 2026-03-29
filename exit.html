@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoBody — See You Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/exit.css">
+	<!--year-->
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </head>
+  <body style="
+      background:
+        linear-gradient(rgba(10,10,10,0.68), rgba(10,10,10,0.95)),
+        url('../images/gym.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    ">
+	<!--logo-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+    </header>
+	<!--message-->
+    <main class="wrap" role="main" aria-labelledby="title">
+      <h1 id="title" class="title">We’ll miss you, champ.</h1>
+      <div class="line"></div>
+      <p class="blurb">
+	  <!--subtitle-->
+        It’s okay to step back. Even rest days end.<br>
+        When you’re ready, we’ll be right here—bar loaded, lights on.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="home.html">Back to Home</a>
+        <a class="btn btn-outline" href="contact.html">Talk to Us</a>
+      </div>
+      <p class="footnote">
+	  <!--subtitle-->
+        No pressure. <span class="muted">Close this tab if you need space.</span>
+      </p>
+    </main>
+    <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

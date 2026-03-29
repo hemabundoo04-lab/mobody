@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MoBody — Workouts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/workout.css">
+  </head>
+  <body style="
+      background:
+        linear-gradient(rgba(10,10,10,0.55), rgba(10,10,10,0.92)),
+        url('../images/gym.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    ">
+    <!--top bar-->
+    <header class="topbar">
+      <a class="logo" href="home.html">MoBody</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="home.html">Home</a>
+		<a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="membership.html">Memberships</a>
+        <a class="nav-link" href="coach.html">Personal&nbsp;Coaching</a><!--ensures the words Personal and Coaching stays together-->
+		<a class="nav-link" href="nutrition.html">Nutrition</a>
+		<a class="nav-link" href="workout.html">Workout</a>
+        <a class="nav-link active" href="contact.html">Contact</a>
+		<a class="nav-link" href="form.html">Register</a>
+      </nav>
+    </header>
+  
+  <!--hero-->
+    <section class="hero" role="banner">
+      <h1 class="hero-title">Explore Our Workout Programs</h1>
+      <p class="hero-sub">Designed to fit every fitness level, goal, and lifestyle.</p>
+      <div class="hero-line"></div>
+    </section>
+
+  <!-- Workout Categories -->
+  <section class="workout-categories section">
+    <h2>Workout Categories</h2>
+    <p>Choose a plan that suits your goals and start transforming your body today!</p>
+
+    <div class="workout-grid">
+      <div class="workout-card">
+        <img src="../images/pic1.jpg" alt="Strength Training">
+        <h3>Strength Training</h3>
+        <p>Build muscle, improve endurance, and gain overall strength.</p>
+        <iframe width="100%" height="180" src="../videos/strength training.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="workout-card">
+        <img src="../images/pic2.jpg" alt="Cardio & HIIT">
+        <h3>Cardio & HIIT</h3>
+        <p>Burn calories, boost metabolism, and improve heart health.</p>
+        <iframe width="100%" height="180" src="../videos/cardio&hiit.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="workout-card">
+        <img src="../images/pic3.jpg" alt="Yoga & Flexibility">
+        <h3>Yoga & Flexibility</h3>
+        <p>Enhance mobility, relieve stress, and improve overall flexibility.</p>
+        <iframe width="100%" height="180" src="../videos/yoga.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="workout-card">
+        <img src="../images/pic4.jpg" alt="Core & Stability">
+        <h3>Core & Stability</h3>
+        <p>Strengthen your core, improve posture, and enhance balance.</p>
+        <iframe width="100%" height="180" src="../videos/core&stability.mp4" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Join -->
+  <section class="join-call section">
+    <h2>Start Your Workout Journey Today</h2>
+    <p>Subscribe now to unlock all workouts, nutrition plans, and coaching support.</p>
+    <a href="membership.html" class="btn-primary">Join MoBody</a>
+  </section>
+
+  <footer class="footer">
+      <p>© <span id="y"></span> MoBody. All rights reserved.</p>
+    </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
